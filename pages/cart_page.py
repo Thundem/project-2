@@ -1,4 +1,3 @@
-"""Page Object сторінки кошика."""
 import allure
 from selenium.webdriver.common.by import By
 
@@ -20,9 +19,10 @@ class CartPage(BasePage):
     @allure.step("Отримання списку товарів у кошику")
     def get_item_names(self):
         self.wait_for_url_contains("cart.html")
+        self.find(self.CHECKOUT_BUTTON)
         if not self.is_visible(self.ITEM_NAMES, timeout=3):
             return []
-        return [el.text for el in self.find_all(self.ITEM_NAMES)]
+        return self.get_texts(self.ITEM_NAMES)
 
     @allure.step('Користувач видаляє товар {product_name} з кошика')
     def remove_item(self, product_name):
